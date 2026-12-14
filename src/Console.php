@@ -248,9 +248,9 @@ class Console {
      * Start a style
      * @param int|array<int,int> $style 
      * @param int $output 
-     * @return string|true 
+     * @return string|bool 
      */
-    public static function startStyle(int|array $style, int $output = self::OUTPUT_STDOUT) : string|true {
+    public static function startStyle(int|array $style, int $output = self::OUTPUT_STDOUT) : string|bool {
         if(is_array($style)) {
             $style = implode(';', $style);
         }
@@ -264,9 +264,9 @@ class Console {
     /**
      * End a style
      * @param int $output 
-     * @return string|true 
+     * @return string|bool 
      */
-    public static function endStyle(int $output = self::OUTPUT_STDOUT) : string|true {
+    public static function endStyle(int $output = self::OUTPUT_STDOUT) : string|bool {
         if($output === self::OUTPUT_RETURN) {
             return "\033[0m";
         }
